@@ -3,15 +3,13 @@ All notable changes to this project will be documented in this file.
 
 ## 6.0.0 – unreleased
 ### Added
-* More JMAP support, including account storage quota reporting
-* IMAP and JMAP account discovery and JMAP account creation
+* Continued JMAP support: account discovery and setup, and storage quota reporting
 * Generic XOAUTH2 support for mail accounts
 * Apply a mail filter to all incoming messages
-* Configure saving a copy of sent messages in provisioning
-* Disable the copy to the sent mailbox per account
-* Thread message order preference
+* Configure the copy to the sent mailbox per account and in provisioning
+* Setting to show the newest message of a thread first
 * Fold an account to a single line in the navigation
-* Reply action in the envelope list hover actions
+* Reply from the message list without opening the message
 * Setting to always show external images
 * List attachment names when printing a message
 * Confirm before deleting an S/MIME certificate
@@ -31,16 +29,9 @@ All notable changes to this project will be documented in this file.
 * Mark a folder as read more efficiently in the cache
 * Skip unchanged flags and tags on envelope sync
 * Release protocol connections when background jobs finish
-* Reuse one IMAP connection per account within a process
-* Reuse one JMAP client per account within a process
 * Drop redundant message cache writes on flag and delete
 ### Fixed
 * Select the adjacent message after moving the open one
-* Sync and search large JMAP mailboxes beyond the server page limit
-* Chunk remote id lookups for JMAP accounts
-* Include calendar contents in iMIP scheduling data for JMAP accounts
-* Request List-Unsubscribe as URLs on JMAP accounts
-* Hide IMAP server settings and attachment keywords for JMAP accounts
 * Skip noselect mailboxes when fetching the quota
 * Do not leave a transaction open on an empty bulk update
 * Avoid deadlocks between preview data writes
@@ -52,7 +43,7 @@ All notable changes to this project will be documented in this file.
 * Bubbling events from the HTML message iframe
 * Do not repeat a refused login and keep the reason of a rate limited login
 * Release the connections of each account when snoozing
-* Match aliases for the provider
+* Send calendar invitations from an alias that is set as the user's email address
 * Keep edits of outbox messages
 * Selection of default folders
 * Prevent the priority inbox from overlapping
@@ -79,7 +70,7 @@ All notable changes to this project will be documented in this file.
 * Rework the tag modal layout and colors
 * Keep the maximum width of elements after showing external content
 * Skip the skeleton flash after the mailbox cache is initialized
-* Remove the load-more handler and the resize listener when a list unmounts
+* Remove the resize listener of an envelope when it unmounts
 * Mobile layout of the thread subject
 * Show the dark image on the setup page with a dark theme
 * Rich text colors are written as hex by the editor
