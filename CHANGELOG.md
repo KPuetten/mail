@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 ## 6.0.0 – unreleased
 ### Added
 * More JMAP support, including account storage quota reporting
-* IMAP and JMAP account discovery
+* IMAP and JMAP account discovery and JMAP account creation
 * Generic XOAUTH2 support for mail accounts
 * Apply a mail filter to all incoming messages
 * Configure saving a copy of sent messages in provisioning
@@ -15,12 +15,21 @@ All notable changes to this project will be documented in this file.
 * Setting to always show external images
 * List attachment names when printing a message
 * Confirm before deleting an S/MIME certificate
+* Quick action to remove tags
+* Mailbox icon in the thread view
+* Let uninvited recipients respond to an iMIP request
+* Print the logfile path in debug mode
 * Nextcloud 36 and PHP 8.6 support
 ### Changed
 * Migrated the frontend to Vue 3
 * Require PHP 8.2 and drop Nextcloud 32 support
+* Review of the out-of-office settings form
+* Remove the legacy account autoconfig
 * Translations
 ### Performance
+* Batch moves and expunges when clearing a mailbox
+* Mark a folder as read more efficiently in the cache
+* Skip unchanged flags and tags on envelope sync
 * Release protocol connections when background jobs finish
 * Reuse one IMAP connection per account within a process
 * Reuse one JMAP client per account within a process
@@ -33,7 +42,14 @@ All notable changes to this project will be documented in this file.
 * Request List-Unsubscribe as URLs on JMAP accounts
 * Hide IMAP server settings and attachment keywords for JMAP accounts
 * Skip noselect mailboxes when fetching the quota
-* Return the first page of a sync to a client without a list
+* Do not leave a transaction open on an empty bulk update
+* Avoid deadlocks between preview data writes
+* Handle authentication failures in the settings
+* Ask the ISPDB first for MX domains in the autoconfig
+* Disable provisioned accounts by their stored password
+* Use a light background for the active message
+* Hint at mail addresses unknown to the calendar and decode calendar addresses before matching attendees
+* Bubbling events from the HTML message iframe
 * Do not repeat a refused login and keep the reason of a rate limited login
 * Release the connections of each account when snoozing
 * Match aliases for the provider
